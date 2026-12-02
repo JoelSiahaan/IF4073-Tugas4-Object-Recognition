@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Dataset resmi (unduh terpisah)
+data/
+
+# Keluaran training Ultralytics
+runs/
+*.cache
+
+# Bobot pretrained yang diunduh otomatis oleh Ultralytics
+/yolo*.pt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
