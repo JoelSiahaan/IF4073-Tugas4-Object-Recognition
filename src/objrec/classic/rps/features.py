@@ -60,9 +60,8 @@ def _shape_features(roi_mask: np.ndarray) -> np.ndarray:
     )
 
 
-def extract_features(
+def extract_hog_features(
     roi_bgr: np.ndarray,
-    roi_mask: np.ndarray,
     cfg: dict[str, Any] | None = None,
     *,
     visualize: bool = False,
@@ -97,5 +96,16 @@ def extract_features(
         )
         hog_vis = None
 
+    return hog_vec.astype(np.float32), hog_vis
+
+
+def extract_features(
+    roi_bgr: np.ndarray,
+    roi_mask: np.ndarray,
+    cfg: dict[str, Any] | None = None,
+    *,
+    visualize: bool = False,
+) -> tuple[np.ndarray, np.ndarray | None]:
+    hog_vec, hog_vis = extract_hog_features(roi_bgr, cfg, visualize=visualize)
     shape_vec = _shape_features(roi_mask)
-    return np.concatenate([hog_vec.astype(np.float32), shape_vec]), hog_vis
+    return np.concatenate([hog_vec, shape_vec]), hog_vis
