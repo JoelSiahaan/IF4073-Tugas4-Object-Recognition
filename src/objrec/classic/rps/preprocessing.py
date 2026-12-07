@@ -43,7 +43,7 @@ def _resize_max_side(image_bgr: np.ndarray, max_side: int) -> np.ndarray:
 
 def extract_hand_roi(
     image_bgr: np.ndarray,
-    face_cascade: cv2.CascadeClassifier,
+    face_cascade: cv2.CascadeClassifier | None,
     cfg: dict[str, Any] | None = None,
 ) -> tuple[np.ndarray | None, np.ndarray | None, dict[str, np.ndarray]]:
     c = {**DEFAULT_PREPROC_CONFIG, **(cfg or {})}
@@ -74,14 +74,15 @@ def extract_hand_roi(
     skin_mask = cv2.bitwise_and(mask_ycrcb, cv2.bitwise_or(mask_hsv1, mask_hsv2))
 
     cleaned = skin_mask.copy()
-    gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)
-    faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(30, 30))
-    for fx, fy, fw, fh in faces:
-        x1 = max(0, int(fx - fw * float(c["face_pad_x"])))
-        y1 = max(0, int(fy - fh * float(c["face_pad_top"])))
-        x2 = min(w, int(fx + fw * (1.0 + float(c["face_pad_x"]))))
-        y2 = min(h, int(fy + fh * (1.0 + float(c["face_pad_bottom"]))))
-        cleaned[y1:y2, x1:x2] = 0
+    if face_cascade is not None:
+        gray = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY)
+        faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(30, 30))
+        for fx, fy, fw, fh in faces:
+            x1 = max(0, int(fx - fw * float(c["face_pad_x"])))
+            y1 = max(0, int(fy - fh * float(c["face_pad_top"])))
+            x2 = min(w, int(fx + fw * (1.0 + float(c["face_pad_x"]))))
+            y2 = min(h, int(fy + fh * (1.0 + float(c["face_pad_bottom"]))))
+            cleaned[y1:y2, x1:x2] = 0
 
     mk = int(c["morph_ksize"])
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (mk, mk))
