@@ -52,10 +52,11 @@ class CardsClassicRecognizer:
         if hog_vis is not None:
             intermediates["hog_vis"] = hog_vis
 
-        probs = self.pipeline.predict_proba(feat.reshape(1, -1))[0]
-        pred_idx = int(np.argmax(probs))
+        x = feat.reshape(1, -1)
+        pred_idx = int(self.pipeline.predict(x)[0])
+        probs = self.pipeline.predict_proba(x)[0]
         return RecognitionResult(
             label=self.class_names[pred_idx],
-            confidence=float(probs[pred_idx]),
+            confidence=float(probs[list(self.pipeline.classes_).index(pred_idx)]),
             intermediates=intermediates,
         )
