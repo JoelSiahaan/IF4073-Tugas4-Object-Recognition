@@ -1,0 +1,118 @@
+{
+  "pipeline": "card_warp_hog_svm",
+  "class_names": [
+    "10C",
+    "10D",
+    "10H",
+    "10S",
+    "2C",
+    "2D",
+    "2H",
+    "2S",
+    "3C",
+    "3D",
+    "3H",
+    "3S",
+    "4C",
+    "4D",
+    "4H",
+    "4S",
+    "5C",
+    "5D",
+    "5H",
+    "5S",
+    "6C",
+    "6D",
+    "6H",
+    "6S",
+    "7C",
+    "7D",
+    "7H",
+    "7S",
+    "8C",
+    "8D",
+    "8H",
+    "8S",
+    "9C",
+    "9D",
+    "9H",
+    "9S",
+    "AC",
+    "AD",
+    "AH",
+    "AS",
+    "JC",
+    "JD",
+    "JH",
+    "JS",
+    "KC",
+    "KD",
+    "KH",
+    "KS",
+    "QC",
+    "QD",
+    "QH",
+    "QS"
+  ],
+  "preprocessing": {
+    "max_side": 700,
+    "std_ksize": 5,
+    "std_max": 4.0,
+    "white_s_max": 60,
+    "white_v_min": 110,
+    "open_ksizes": [
+      3,
+      7,
+      11,
+      15
+    ],
+    "close_ksize": 9,
+    "min_area_ratio": 0.015,
+    "min_fill_ratio": 0.82,
+    "min_white_ratio": 0.35,
+    "aspect_range": [
+      1.15,
+      1.85
+    ],
+    "warp_size": [
+      250,
+      350
+    ]
+  },
+  "features": {
+    "corner_box": [
+      0,
+      0,
+      42,
+      95
+    ],
+    "corner_size": [
+      32,
+      72
+    ],
+    "corner_pixels_per_cell": [
+      8,
+      8
+    ],
+    "card_size": [
+      64,
+      96
+    ],
+    "card_pixels_per_cell": [
+      16,
+      16
+    ],
+    "orientations": 9,
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "red_weight": 10.0
+  },
+  "classifier": {
+    "kernel": "linear",
+    "C": 0.01
+  },
+  "valid_macro_f1": 0.9856,
+  "valid_accuracy": 0.9827
+}
