@@ -1,0 +1,14 @@
+{
+  "problem": "cards",
+  "method": "classic",
+  "split": "test",
+  "n_images": 520,
+  "n_correct": 514,
+  "n_not_detected": 2,
+  "accuracy": 0.9885,
+  "macro_f1": 0.9903,
+  "mean_ms": 41.16,
+  "std_ms": 5.99,
+  "median_ms": 38.77,
+  "device": "cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
+}

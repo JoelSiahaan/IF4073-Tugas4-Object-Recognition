@@ -1,0 +1,14 @@
+{
+  "problem": "rps",
+  "method": "classic",
+  "split": "test",
+  "n_images": 69,
+  "n_correct": 44,
+  "n_not_detected": 0,
+  "accuracy": 0.6377,
+  "macro_f1": 0.6346,
+  "mean_ms": 56.55,
+  "std_ms": 6.68,
+  "median_ms": 56.65,
+  "device": "cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
+}
