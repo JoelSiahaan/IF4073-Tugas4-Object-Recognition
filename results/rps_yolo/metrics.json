@@ -1,0 +1,14 @@
+{
+  "problem": "rps",
+  "method": "yolo",
+  "split": "test",
+  "n_images": 69,
+  "n_correct": 64,
+  "n_not_detected": 2,
+  "accuracy": 0.9275,
+  "macro_f1": 0.9413,
+  "mean_ms": 59.94,
+  "std_ms": 11.43,
+  "median_ms": 55.72,
+  "device": "cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
+}

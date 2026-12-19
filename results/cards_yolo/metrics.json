@@ -1,0 +1,14 @@
+{
+  "problem": "cards",
+  "method": "yolo",
+  "split": "test",
+  "n_images": 520,
+  "n_correct": 520,
+  "n_not_detected": 0,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "mean_ms": 72.55,
+  "std_ms": 12.78,
+  "median_ms": 70.79,
+  "device": "cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
+}

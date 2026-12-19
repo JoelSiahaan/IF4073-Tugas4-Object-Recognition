@@ -1,3 +1,5 @@
 problem,method,split,n_images,n_correct,n_not_detected,accuracy,macro_f1,mean_ms,std_ms,median_ms,device
 rps,classic,test,69,44,0,0.6377,0.6346,56.55,6.68,56.65,"cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
+rps,yolo,test,69,64,2,0.9275,0.9413,59.94,11.43,55.72,"cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
 cards,classic,test,520,514,2,0.9885,0.9903,41.16,5.99,38.77,"cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
+cards,yolo,test,520,520,0,1.0,1.0,72.55,12.78,70.79,"cpu (AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD)"
